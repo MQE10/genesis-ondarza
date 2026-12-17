@@ -1,0 +1,126 @@
+<section class="hero">
+  <div class="wrap">
+    <div class="cover">
+      <h1>Génesis <span>Ondarza</span></h1>
+      <p class="tag">
+        @if (i18n.lang() === 'es') { portafolio de <b>diseño</b> } @else { design <b>portfolio</b> }
+      </p>
+    </div>
+    <div class="intro">
+      <p>
+        {{ i18n.t({
+          es: 'Comunicadora multimedia y diseñadora gráfica. Diseño para comunicar, conectar y dar forma a las ideas.',
+          en: 'Multimedia communicator and graphic designer. I design to communicate, connect, and bring ideas to life.'
+        }) }}
+      </p>
+      <div class="actions">
+        <a class="btn solid" routerLink="/" fragment="proyectos">{{ i18n.t({ es: 'Ver proyectos', en: 'See the work' }) }}</a>
+        <a class="btn" [href]="cv" download>{{ i18n.t({ es: 'Descargar CV', en: 'Download CV' }) }}</a>
+      </div>
+    </div>
+    <ul class="strip">
+      @for (c of covers; track c.art) {
+        <li>
+          <a [routerLink]="['/proyecto', c.slug]" [attr.aria-label]="c.name"><app-art [name]="c.art" [eager]="true" /></a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section id="proyectos" class="work">
+  <div class="wrap">
+    <nav class="index" [attr.aria-label]="i18n.t({ es: 'Categorías', en: 'Categories' })">
+      @for (c of chapters; track c.id) {
+        <a routerLink="/" [fragment]="c.id">
+          {{ i18n.t(c.title) }}
+          <small>{{ c.projects.length }} {{ i18n.t({ es: 'proyectos', en: 'projects' }) }}</small>
+        </a>
+      }
+    </nav>
+
+    @for (c of chapters; track c.id) {
+      <section class="chapter" [id]="c.id" [attr.aria-labelledby]="c.id + '-t'">
+        <div class="chapter-head">
+          <h2 [id]="c.id + '-t'">{{ i18n.t(c.title) }}</h2>
+          <p>{{ i18n.t(c.intro) }}</p>
+        </div>
+        <div [class]="'grid ' + c.id">
+          @for (p of c.projects; track p.slug) {
+            <app-project-card [project]="p" />
+          }
+        </div>
+      </section>
+    }
+  </div>
+</section>
+
+<section id="sobre-mi" class="about">
+  <div class="wrap">
+    <app-heading [text]="{ es: 'Sobre mí', en: 'About me' }" />
+    <div class="about-grid">
+      <app-art name="genesis" [alt]="i18n.t({ es: 'Retrato de Génesis Ondarza', en: 'Portrait of Génesis Ondarza' })" />
+      <div class="bio">
+        <p class="lead">
+          {{ i18n.t({
+            es: 'Diseñar, para mí, no es solo hacer algo bonito. Es encontrar la mejor manera de contar algo.',
+            en: 'To me, design isn’t just about making something beautiful. It’s about finding the best way to tell a story.'
+          }) }}
+        </p>
+        @for (p of about; track $index) {
+          <p>{{ i18n.t(p) }}</p>
+        }
+      </div>
+    </div>
+    <div class="skills">
+      @for (s of skills; track $index) {
+        <div>
+          <h3>{{ i18n.t(s.title) }}</h3>
+          <ul>
+            @for (i of s.items; track $index) {
+              <li>{{ i18n.t(i) }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section id="experiencia" class="jobs">
+  <div class="wrap">
+    <app-heading [text]="{ es: 'Mi experiencia', en: 'My experience' }" />
+    <ol>
+      @for (j of jobs; track j.org) {
+        <li>
+          <p class="dates">{{ i18n.t(j.dates) }}</p>
+          <div class="job">
+            <h3>{{ j.org }}</h3>
+            <p class="role">{{ i18n.t(j.role) }}</p>
+            @for (p of j.points; track $index) {
+              <p>{{ i18n.t(p) }}</p>
+            }
+            @if (j.figures; as figures) {
+              <dl>
+                @for (f of figures; track f.value) {
+                  <div>
+                    <dt>{{ i18n.t(f.label) }}</dt>
+                    <dd>{{ f.value }}</dd>
+                  </div>
+                }
+              </dl>
+            }
+          </div>
+          <div class="logo">
+            @if (j.logo; as logo) {
+              <img [src]="'art/' + logo + '.webp'" [width]="art[logo][0]" [height]="art[logo][1]" alt="" loading="lazy" />
+            }
+          </div>
+        </li>
+      }
+    </ol>
+    <p class="cv">
+      <a class="btn" [href]="cv" download>{{ i18n.t({ es: 'Descargar CV (PDF)', en: 'Download CV (PDF, in Spanish)' }) }}</a>
+    </p>
+  </div>
+</section>
